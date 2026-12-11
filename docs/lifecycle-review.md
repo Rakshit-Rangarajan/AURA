@@ -1,0 +1,4 @@
+# AURA-18 / AURA-24 / AURA-25 targeted review
+Date: 2026-12-11.
+Fixes: validate all add children before mutating scene; reject unsafe set keys; snapshot event propagation route; honor rectangular ancestor clips in picking; reject invalid coordinates; cancel drag when parent becomes singular or node is destroyed/reparented during dragstart; avoid restoring old-parent coordinates after reparenting.
+Evidence: 12/12 authored regression cases passed in isolated JS execution against the fetched source and proposed changes. Reproduce from checkout with node tests/offline/lifecycle-regressions.mjs. Not a native browser or pinned Konva reference test. Remaining: exhaustive lifecycle/selector parity, path and stroke hit testing, native multi-pointer/gesture integration and reference drag constraints. Reviewable targeted changes only. No story completion claim.
