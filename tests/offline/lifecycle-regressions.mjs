@@ -16,6 +16,11 @@ function runLifecycleChecks(){
  check('drag reparent during start',()=>{const {s,l,n}=fixture(),d=new DragController(s),g2=new Group({x:50});l.add(g2);n.on('dragstart',()=>{g2.add(n);n.set('x',3)});d.down(1,{x:12,y:2});eq(d.move(1,{x:20,y:2}),false);eq(d.active,null);eq(n.get('x'),3)});
  check('drag singular parent after start',()=>{const {s,g,n}=fixture(),d=new DragController(s);d.down(1,{x:12,y:2});d.move(1,{x:20,y:2});g.set('scaleX',0);eq(d.move(1,{x:24,y:2}),false);eq(d.active,null);eq(n.get('x'),0)});
  check('drag constraints and pointer isolation',()=>{const {s,n}=fixture(),d=new DragController(s);n.set('dragBoundFunc',p=>({x:Math.min(4,p.x),y:p.y}));d.down(1,{x:12,y:2});eq(d.move(2,{x:50,y:2}),false);eq(d.move(1,{x:50,y:2}),true);eq(n.get('x'),4);d.cancel(1);eq(n.get('x'),0)});
+ check('constraint cancels active drag',()=>{const {s,n}=fixture(),d=new DragController(s),trace=[];n.on('dragmove',()=>trace.push('move'));n.set('dragBoundFunc',p=>{d.cancel(1);return p});d.down(1,{x:12,y:2});eq(d.move(1,{x:20,y:2}),false);eq(d.active,null);eq(n.get('x'),0);eq(trace,[])});
+ check('attribute callback destroys node',()=>{const {s,n}=fixture(),d=new DragController(s);n.on('xChange',()=>n.destroy());d.down(1,{x:12,y:2});eq(d.move(1,{x:20,y:2}),false);eq(d.active,null);eq(n.destroyed,true)});
+ check('invalid and empty clip fail closed',()=>{const {s,g,n}=fixture();g.set('clip',{x:NaN,y:0,width:5,height:5});eq(hitTest(s,12,2),null);g.set('clip',{x:0,y:0,width:0,height:5});eq(hitTest(s,10,2),null)});
+ check('constraint reparents node',()=>{const {s,l,n}=fixture(),d=new DragController(s),g2=new Group({x:50});l.add(g2);n.set('dragBoundFunc',p=>{g2.add(n);n.set('x',3);return p});d.down(1,{x:12,y:2});eq(d.move(1,{x:20,y:2}),false);eq(d.active,null);eq(n.get('x'),3)});
+ check('throwing constraint releases controller',()=>{const {s,n}=fixture(),d=new DragController(s);n.set('dragBoundFunc',()=>{throw Error('constraint')});d.down(1,{x:12,y:2});rejects(()=>d.move(1,{x:20,y:2}));eq(d.active,null)});
  return count;
 }
 console.log(runLifecycleChecks(),'lifecycle regressions passed');
