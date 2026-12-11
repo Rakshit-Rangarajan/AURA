@@ -7,3 +7,7 @@ export * from './geometry.js';
 export * from './scene.js';
 export * from './canvas.js';
 export * from './events.js';
+export * from './interaction.js';
+export * from './animation.js';
+export * from './filters.js';
+export * from './document.js';
