@@ -1,10 +1,10 @@
 import {transform,multiply} from './geometry.js';
 let nextId=0;
 export class AuraNode {
- constructor(attrs={}){this.attrs={visible:true,listening:true,opacity:1,...attrs};this.uid=++nextId;this.parent=null;this.destroyed=false;this.listeners=new Map();}
+ constructor(attrs={}){this.attrs={visible:true,listening:true,opacity:1,...attrs};this.uid=++nextId;this.parent=null;this.destroyed=false;this.revision=0;this.listeners=new Map();}
  set(key,value){if(this.destroyed)throw Error("Destroyed node");const old=this.attrs[key];this.attrs[key]=value;if(old!==value){this.invalidate();this.emit(key+"Change",{oldValue:old,newValue:value},false);}return this}
  get(key){return this.attrs[key]}
- invalidate(){let n=this;while(n){if(n instanceof Layer)n.dirty=true;n=n.parent;}}
+ invalidate(){let n=this;while(n){n.revision++;if(n instanceof Layer)n.dirty=true;n=n.parent;}}
  localMatrix(){return transform(this.attrs)}
  worldMatrix(){return this.parent?multiply(this.parent.worldMatrix(),this.localMatrix()):this.localMatrix()}
  isVisible(){return this.attrs.visible!==false&&(!this.parent||this.parent.isVisible())}

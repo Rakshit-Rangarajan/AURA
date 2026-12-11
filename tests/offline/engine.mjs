@@ -25,7 +25,7 @@ function runChecks(){
  check("paint",()=>{const trace=[];const c={fill:()=>trace.push("fill"),stroke:()=>trace.push("stroke"),setLineDash:x=>trace.push(x)};paint(c,{fill:"red",stroke:"blue",dash:[2,3]});eq(trace,["fill",[2,3],"stroke"])});
  check("missing image",()=>drawContent({}, {kind:"image"}));
  check("cropped image",()=>{const image={};let args;drawContent({drawImage:(...a)=>args=a},{kind:"image",image,crop:{x:1,y:2,width:3,height:4}});eq(args,[image,1,2,3,4,0,0,3,4])});
- check("renderer invalidation",()=>{const c={canvas:{},globalAlpha:1,save(){},restore(){},setTransform(){},clearRect(){},scale(){},transform(){},beginPath(){},rect(){},fill(){}};const s=new Stage,l=new Layer,n=makeShape("rect",{width:3,height:4,fill:"red"});s.add(l);l.add(n);const r=new CanvasRenderer(c,{width:100,height:80,pixelRatio:2});eq(c.canvas.width,200);eq(r.render(s),true);eq(r.render(s),false);n.set("x",2);eq(r.render(s),true);r.dispose();throws(()=>r.render(s))});
+ check("renderer invalidation",()=>{const c={canvas:{},globalAlpha:1,save(){},restore(){},setTransform(){},clearRect(){},scale(){},transform(){},beginPath(){},rect(){},fill(){}};const s=new Stage,l=new Layer,n=makeShape("rect",{width:3,height:4,fill:"red"});s.add(l);l.add(n);const r=new CanvasRenderer(c,{width:100,height:80,pixelRatio:2});eq(c.canvas.width,200);eq(r.render(s),true);eq(r.render(s),false);n.set("x",2);eq(r.render(s),true);s.set("x",8);eq(r.render(s),true);eq(r.render(s),false);l.remove();eq(r.render(s),true);eq(r.render(s),false);r.dispose();throws(()=>r.render(s))});
  return count
 }
 console.log(`${runChecks()} offline checks passed`);
