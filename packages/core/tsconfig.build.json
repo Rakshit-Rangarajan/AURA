@@ -1,12 +1,14 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
     "noEmit": false,
     "declaration": true,
     "rootDir": "src",
     "outDir": "dist"
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*"
   ]
 }
