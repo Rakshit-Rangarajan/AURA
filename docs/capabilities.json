@@ -1,0 +1,113 @@
+{
+  "reference": {
+    "name": "konva",
+    "version": "10.13.0",
+    "source": "https://konvajs.org/api/Konva.html",
+    "integrity": null
+  },
+  "status": "seed-not-exhaustive",
+  "requirements": [
+    {
+      "id": "scene",
+      "scope": "Node/Container/Stage/Layer/FastLayer/Group lifecycle, queries, z-order",
+      "owner": "AURA-18",
+      "status": "unverified"
+    },
+    {
+      "id": "geometry",
+      "scope": "Transform, absolute/local coordinates, bounds",
+      "owner": "AURA-19",
+      "status": "unverified"
+    },
+    {
+      "id": "canvas",
+      "scope": "Canvas/Context, drawing, pixel ratio, batchDraw, clipping",
+      "owner": "AURA-20",
+      "status": "unverified"
+    },
+    {
+      "id": "shapes",
+      "scope": "All built-in shapes, SVG paths and custom draw/hit hooks",
+      "owner": "AURA-21",
+      "status": "unverified"
+    },
+    {
+      "id": "text-image",
+      "scope": "Text, TextPath, Label/Tag, Image, Sprite",
+      "owner": "AURA-22",
+      "status": "unverified"
+    },
+    {
+      "id": "styles",
+      "scope": "Gradients, patterns, stroke, shadow, opacity, compositing",
+      "owner": "AURA-23",
+      "status": "unverified"
+    },
+    {
+      "id": "events",
+      "scope": "Pointer, mouse, touch, bubbling, namespaces, change events, hit detection",
+      "owner": "AURA-24",
+      "status": "unverified"
+    },
+    {
+      "id": "drag",
+      "scope": "Drag lifecycle, bounds, gestures",
+      "owner": "AURA-25",
+      "status": "unverified"
+    },
+    {
+      "id": "transformer",
+      "scope": "Selection anchors, resize, rotate, flips, multi-node",
+      "owner": "AURA-26",
+      "status": "unverified"
+    },
+    {
+      "id": "animation",
+      "scope": "Animation, Tween, easing and callbacks",
+      "owner": "AURA-27",
+      "status": "unverified"
+    },
+    {
+      "id": "filters",
+      "scope": "All built-in and custom filters, caching and invalidation",
+      "owner": "AURA-28",
+      "status": "unverified"
+    },
+    {
+      "id": "serialization",
+      "scope": "JSON, clone, canvas/image/data URL/blob export",
+      "owner": "AURA-29",
+      "status": "unverified"
+    },
+    {
+      "id": "runtime",
+      "scope": "Node backends, workers, OffscreenCanvas, custom canvas backends",
+      "owner": "AURA-30",
+      "status": "unverified"
+    },
+    {
+      "id": "react-js",
+      "scope": "React and vanilla integration",
+      "owner": "AURA-31",
+      "status": "unverified"
+    },
+    {
+      "id": "frameworks",
+      "scope": "Angular, Vue, Svelte integration",
+      "owner": "AURA-32",
+      "status": "unverified"
+    },
+    {
+      "id": "migration",
+      "scope": "Reference JSON/API compatibility bridge",
+      "owner": "AURA-33",
+      "status": "unverified"
+    },
+    {
+      "id": "global",
+      "scope": "Konva global flags, Util, registration, warnings, runtime controls",
+      "owner": "AURA-15",
+      "status": "unverified"
+    }
+  ]
+}

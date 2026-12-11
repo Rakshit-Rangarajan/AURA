@@ -1,0 +1,24 @@
+{
+  "name": "aura-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "audit:inventory": "node scripts/inventory.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "build": "pnpm --filter @neuralforge/aura-core build"
+  },
+  "devDependencies": {
+    "konva": "10.13.0",
+    "typescript": "5.8.3",
+    "vitest": "3.2.4",
+    "@playwright/test": "1.55.0"
+  }
+}
