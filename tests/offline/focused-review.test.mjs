@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {matrix,multiply,inverse,point,transform,bounds} from '../../packages/core/src/geometry.js';import {ManualClock,Animation,Tween,easing} from '../../packages/core/src/animation.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('identity and translation',()=>assert.deepEqual(point(multiply(matrix(),transform({x:3,y:7})),2,4),{x:5,y:11}));
+test('nested transforms and inverses',()=>{for(let i=0;i<100;i++){const m=multiply(transform({x:4,rotation:i,scaleX:-2,scaleY:3,skewX:.2}),transform({x:8,y:5,offsetX:2,offsetY:3}));const p=point(m,7,9);const q=point(inverse(m),p.x,p.y);near(q.x,7);near(q.y,9)}});
+test('offset origin',()=>assert.deepEqual(point(transform({x:5,y:9,offsetX:2,offsetY:3}),2,3),{x:5,y:9}));
+test('singular and non-finite',()=>{assert.throws(()=>inverse(matrix(0,0,0,0)));assert.throws(()=>matrix(Infinity))});
+test('bounds under negative scaling',()=>assert.deepEqual(bounds(transform({x:20,scaleX:-2}),0,0,5,6),{x:10,y:0,width:10,height:6}));
+test('clock cancellation and idempotent start',()=>{const c=new ManualClock();let frames=0;const a=new Animation(()=>frames++,c);a.start().start();c.advance(16);a.stop();c.advance(16);assert.equal(frames,1);assert.equal(c.queue.size,0)});
+const fixture=()=>{const a={x:0};return {a,node:{get:k=>a[k],set:(k,v)=>a[k]=v,destroyed:false}}};
+test('tween easing, pause, resume and finish',()=>{const {a,node}=fixture(),c=new ManualClock();let f=0;const t=new Tween(node,{x:100},{duration:100,clock:c,ease:easing.easeIn,onFinish:()=>f++});t.play();c.advance(50);near(a.x,25);t.pause();c.advance(50);near(a.x,25);t.play();c.advance(50);near(a.x,100);assert.equal(f,1);assert.equal(c.queue.size,0)});
+test('seek reverse reset and disposal',()=>{const {a,node}=fixture(),c=new ManualClock();let f=0;const t=new Tween(node,{x:10},{duration:100,clock:c,onFinish:d=>f=d});t.seek(50);near(a.x,5);t.reverse();c.advance(50);near(a.x,0);assert.equal(f,-1);t.seek(80).reset();near(a.x,0);t.play();t.destroy();assert.equal(c.queue.size,0)});
+test('invalid duration and clock step',()=>{const {node}=fixture(),c=new ManualClock();assert.throws(()=>new Tween(node,{x:3},{duration:0,clock:c}));assert.throws(()=>c.advance(-1))});
